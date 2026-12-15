@@ -32,6 +32,27 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
   document.title = name;
   document.querySelector('meta[name="apple-mobile-web-app-title"]').content = name;
   document.getElementById("app").src = APP + location.search;
+
+  // Coin color icons: the coin page tells us its color, and we switch the home-screen icon to match.
+  var BASE = "https://dakerjack.github.io/tel-aviv-coin/icons/";
+  var SLUG = {"Gold":"gold","Silver":"silver","Black":"black","Blue":"blue","Red":"red","Rose gold":"rose-gold","Green":"green"};
+  var code = (p.get("coin") || p.get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  function useColor(slug) {
+    var icon = BASE + "icon-" + slug + "-180.png";
+    document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="apple-touch-icon-precomposed"]')
+      .forEach(function (l) { l.href = icon; });
+    document.querySelector('link[rel="manifest"]').href = BASE + "manifest-" + slug + ".webmanifest";
+    document.querySelector('link[rel="icon"]').href = BASE + "icon-" + slug + "-192.png";
+  }
+  try { var saved = code && localStorage.getItem("twIcon_" + code); if (saved) useColor(saved); } catch (e) {}
+  window.addEventListener("message", function (e) {
+    var host = ""; try { host = new URL(e.origin).hostname; } catch (x) {}
+    if (!/(^|\.)googleusercontent\.com$/.test(host) && host !== "script.google.com") return;
+    var slug = e.data && SLUG[e.data.twCoinColor];
+    if (!slug || !code) return;
+    useColor(slug);
+    try { localStorage.setItem("twIcon_" + code, slug); } catch (x) {}
+  });
 })();
 </script>
 </body>
