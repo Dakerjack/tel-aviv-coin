@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tel Aviv Coin</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Tel Aviv Coin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b5c99">
+<style>
+html,body{margin:0;height:100%;background:#071a2b}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<!-- Tel Aviv Waterfront: this page shows the live Google Apps Script app full screen,
+     so customers see our logo as the icon and "Tel Aviv Coin" as the name when they save it.
+     Everything after "?" in this page's address is passed to the app unchanged
+     (?coin=CODE, ?c=CODE, ?ref=N, ?join=TOKEN, ?staff=1, ?page=privacy|terms|join). -->
+<iframe id="app" title="Tel Aviv Coin" allow="clipboard-write; web-share"></iframe>
+<script>
+(function(){
+  var APP = "https://script.google.com/macros/s/AKfycby_opv8aNNG7Q0YKj6d55Kuc07thXHPSEgbtKTdzXffIFSl1XZKrhZw0irBQ0wzdzttAQ/exec";
+  var p = new URLSearchParams(location.search);
+  var name = p.has("staff") ? "Coin Staff Desk" : (p.has("coin") || p.has("c")) ? "Tel Aviv Coin" : "Tel Aviv Waterfront";
+  document.title = name;
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = name;
+  document.getElementById("app").src = APP + location.search;
+})();
+</script>
+</body>
+</html>
