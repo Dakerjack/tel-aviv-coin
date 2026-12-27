@@ -44,8 +44,8 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
     document.querySelector('link[rel="manifest"]').href = BASE + "manifest-" + slug + ".webmanifest";
     document.querySelector('link[rel="icon"]').href = BASE + "icon-" + slug + "-192.png";
   }
-  // The staff page always has the silver icon, so it is easy to tell from the gold coin on a home screen.
-  if (p.has("staff")) useColor("staff");
+  // The staff page always has the blue coin on white, so it is easy to tell from the gold coin on a home screen.
+  if (p.has("staff")) useColor("staff-blue");
   try { var saved = code && localStorage.getItem("twIcon_" + code); if (saved) useColor(saved); } catch (e) {}
   window.addEventListener("message", function (e) {
     var host = ""; try { host = new URL(e.origin).hostname; } catch (x) {}
