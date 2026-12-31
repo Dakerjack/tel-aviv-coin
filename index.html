@@ -17,9 +17,11 @@
 html,body{margin:0;height:100%;background:#071a2b}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 /* Owner page opened from the home screen: start below the iPhone clock and battery, with the bar's blue behind them. */
-.below{height:100vh}
-.below body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b5c99}
-.below iframe{position:absolute;inset:env(safe-area-inset-top,0px) 0 auto;height:calc(100vh - env(safe-area-inset-top,0px))}
+.below{--top:env(safe-area-inset-top,0px);height:100vh}
+/* On an iPhone with a notch, always leave at least this much, even if the phone reports no space. */
+@media (orientation:portrait) and (min-height:700px){.below.ios{--top:max(env(safe-area-inset-top,0px),50px)}}
+.below body::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:#0b5c99}
+.below iframe{position:absolute;inset:var(--top) 0 auto;height:calc(100vh - var(--top))}
 </style>
 </head>
 <body>
@@ -53,7 +55,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
   // The owner page has the red coin.
   else if (p.get("page") === "owner") {
     useColor("owner-red");
-    if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) document.documentElement.className = "below";
+    if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) document.documentElement.className = navigator.standalone ? "below ios" : "below";
   }
   try { var saved = code && localStorage.getItem("twIcon_" + code); if (saved) useColor(saved); } catch (e) {}
   window.addEventListener("message", function (e) {
